@@ -32,8 +32,12 @@ const description =
   "免费的在线智能抠图工具。上传一张图片，AI 会自动识别主体并移除背景，几步就能得到透明底图片，还能对比处理前后的效果再下载。全程在你的浏览器里完成，图片不会上传到服务器，不用注册，适合处理头像、商品图、证件照和海报素材。";
 
 export const metadata: Metadata = {
-  title: "智能抠图 | 一键移除图片背景",
-  description: "上传图片，立即获得背景移除效果，免费高效的AI抠图工具！",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
