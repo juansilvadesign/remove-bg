@@ -26,6 +26,11 @@ const dingTalkFont = localFont({
   variable: "--font-dingtalk",
 });
 
+const SITE_URL = "https://rmbg.hellokaton.me";
+const title = "智能抠图 | 一键移除图片背景";
+const description =
+  "免费的在线智能抠图工具。上传一张图片，AI 会自动识别主体并移除背景，几步就能得到透明底图片，还能对比处理前后的效果再下载。全程在你的浏览器里完成，图片不会上传到服务器，不用注册，适合处理头像、商品图、证件照和海报素材。";
+
 export const metadata: Metadata = {
   title: "智能抠图 | 一键移除图片背景",
   description: "上传图片，立即获得背景移除效果，免费高效的AI抠图工具！",
@@ -45,9 +50,45 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    images: "https://rmbg.hellokaton.me/og.png",
+    type: "website",
+    url: "/",
+    siteName: "智能抠图",
+    locale: "zh_CN",
+    title,
+    description,
+    images: "/og.png",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@hellokaton",
+    title,
+    description,
+    images: "/og.png",
   },
 };
+
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "智能抠图",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon.png`,
+      founder: { "@type": "Person", name: "Katon", url: "https://hellokaton.me/" },
+      sameAs: ["https://github.com/hellokaton", "https://x.com/hellokaton"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "智能抠图",
+      url: `${SITE_URL}/`,
+      inLanguage: "zh-CN",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+});
 
 export default function RootLayout({
   children,
@@ -64,6 +105,10 @@ export default function RootLayout({
           `flex min-h-screen flex-col bg-gray-100 text-gray-900 antialiased`,
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredData }}
+        />
         <header className="py-6 text-center">
           <Link href="/" className="inline-flex justify-center">
             <Logo />

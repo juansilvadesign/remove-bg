@@ -118,6 +118,29 @@ export default function Home() {
           )}
         </div>
       </div>
+
+      <section className="mx-auto mt-20 max-w-2xl text-gray-900/75 md:my-24">
+        <h2 className="text-center text-xl font-bold text-gray-900">
+          三步拿到透明底图片
+        </h2>
+        <ol className="mt-8 grid gap-6 text-sm leading-relaxed md:grid-cols-3">
+          <li>
+            <h3 className="mb-1 font-bold text-gray-900">1. 选一张图片</h3>
+            点击按钮选择，或者直接把图片拖进来。主体清晰、和背景有明显区分的照片效果最好。
+          </li>
+          <li>
+            <h3 className="mb-1 font-bold text-gray-900">2. 等 AI 处理</h3>
+            第一次使用要先下载识别模型，会慢一些，之后就快了。处理时请不要关闭页面。
+          </li>
+          <li>
+            <h3 className="mb-1 font-bold text-gray-900">3. 对比并下载</h3>
+            拖动滑块对比处理前后的效果，满意就下载，用在头像、商品图或海报里。
+          </li>
+        </ol>
+        <p className="mt-8 text-center text-sm">
+          抠图全程在你的浏览器里完成，图片不会上传到服务器，也不用注册账号。
+        </p>
+      </section>
     </div>
   );
 }
